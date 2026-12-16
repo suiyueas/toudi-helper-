@@ -1,6 +1,6 @@
   const APP = {
     name: '全平台自动投递助手',
-    version: '0.4.0',
+    version: '0.4.1',
     dbName: 'MultiPlatformJobDB',
     dbVersion: 2,
     configKey: '__multi_platform_job_config__',

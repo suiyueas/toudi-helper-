@@ -6677,19 +6677,56 @@
         background: linear-gradient(135deg, #dc2626, #b91c1c);
         box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
       }
-      /* 评分筛选：面板内最近评分结果列表 */
+      /* 评分筛选：面板内最近评分结果列表（描边卡片，与下方已沟通列表同一视觉风格） */
+      #zhipin-auto-greeting-root .za-score-panel {
+        margin-top: 8px;
+        border: 1px solid var(--za-border);
+        border-radius: 8px;
+        background: #fbfcfd;
+        overflow: hidden;
+      }
+      #zhipin-auto-greeting-root .za-score-panel-head {
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--za-border);
+        background: var(--za-bg-soft);
+      }
+      #zhipin-auto-greeting-root .za-score-panel-head h4 {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--za-text);
+      }
+      #zhipin-auto-greeting-root .za-score-count {
+        padding: 0 6px;
+        border: 1px solid var(--za-border);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--za-muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 16px;
+      }
       #zhipin-auto-greeting-root .za-score-result {
         max-height: 180px;
         overflow-y: auto;
-        margin-top: 8px;
+        padding: 4px 8px;
+      }
+      #zhipin-auto-greeting-root .za-score-result .za-hint {
+        margin: 10px 2px;
       }
       #zhipin-auto-greeting-root .za-score-row {
         display: flex;
         align-items: center;
         gap: 6px;
-        padding: 4px 0;
-        border-bottom: 1px dashed var(--za-border);
+        padding: 5px 2px;
+        border-bottom: 1px solid #eef2f6;
         font-size: 12px;
+      }
+      #zhipin-auto-greeting-root .za-score-row:last-child {
+        border-bottom: 0;
       }
       #zhipin-auto-greeting-root .za-score-title {
         flex: 1 1 auto;
@@ -6724,6 +6761,14 @@
       #zhipin-auto-greeting-root .za-score-model {
         flex: 0 0 auto;
         color: var(--za-muted);
+        font-size: 11px;
+      }
+      #zhipin-auto-greeting-root .za-score-skip {
+        flex: 0 0 auto;
+        padding: 0 4px;
+        border-radius: 3px;
+        background: var(--za-danger-soft);
+        color: var(--za-danger);
         font-size: 11px;
       }
       /* 日志行样式：日志页预览沿用同一份行结构 */

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         全平台自动投递助手（多平台版）
 // @namespace    public.job.helper.multiplatform
-// @version      0.4.0 (多平台版)
+// @version      0.4.1 (多平台版)
 // @description  多平台自动投递助手：支持BOSS直聘、智联招聘，关键词评分筛选、自动投递/沟通、数据导出。
 // @match        https://www.zhipin.com/
 // @match        https://www.zhipin.com/web/geek/jobs*
@@ -60,7 +60,7 @@
   // 注意：BOSS 特定的 API 模式已移至 BossAdapter 中
   const APP = {
     name: '全平台自动投递助手',
-    version: '0.4.0',
+    version: '0.4.1',
     dbName: 'MultiPlatformJobDB',
     dbVersion: 2,
     configKey: '__multi_platform_job_config__',
@@ -4455,7 +4455,12 @@
                     <label>高分阈值<input data-field="scoreGoodThreshold" type="number" min="0" step="1"></label>
                     <label>中分阈值<input data-field="scoreMidThreshold" type="number" min="0" step="1"></label>
                   </div>
-                  <div class="za-score-result" data-role="scoreResultList"></div>
+                  <div class="za-score-panel">
+                    <div class="za-score-panel-head">
+                      <h4>最近评分 <span class="za-score-count" data-role="scoreResultCount">0</span></h4>
+                    </div>
+                    <div class="za-score-result" data-role="scoreResultList"></div>
+                  </div>
                   <p class="za-hint">不达标或命中负面词会自动跳过，每条原因见日志页「岗位跳过」；详细计分规则见 GitHub README。</p>
                 </section>
 
@@ -4692,6 +4697,7 @@
         greetedRows: [],
         rowHeight: 48,
         scoreResultList: root.querySelector('[data-role="scoreResultList"]'),
+        scoreResultCount: root.querySelector('[data-role="scoreResultCount"]'),
         logToggle: root.querySelector('[data-role="logToggle"]'),
         recordSearch: root.querySelector('[data-role="recordSearch"]'),
         recordStatus: root.querySelector('[data-role="recordStatus"]'),
@@ -9061,6 +9067,9 @@
     renderResultList() {
       if (!runtime.ui || !runtime.ui.scoreResultList) return;
       const list = this.lastResults.slice(-10).reverse();
+      if (runtime.ui.scoreResultCount) {
+        runtime.ui.scoreResultCount.textContent = String(list.length);
+      }
       if (!list.length) {
         runtime.ui.scoreResultList.innerHTML = '<p class="za-hint">暂无评分结果：启动自动沟通后按列表岗位实时评分。</p>';
         return;
@@ -16165,19 +16174,56 @@
         background: linear-gradient(135deg, #dc2626, #b91c1c);
         box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
       }
-      /* 评分筛选：面板内最近评分结果列表 */
+      /* 评分筛选：面板内最近评分结果列表（描边卡片，与下方已沟通列表同一视觉风格） */
+      #zhipin-auto-greeting-root .za-score-panel {
+        margin-top: 8px;
+        border: 1px solid var(--za-border);
+        border-radius: 8px;
+        background: #fbfcfd;
+        overflow: hidden;
+      }
+      #zhipin-auto-greeting-root .za-score-panel-head {
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--za-border);
+        background: var(--za-bg-soft);
+      }
+      #zhipin-auto-greeting-root .za-score-panel-head h4 {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--za-text);
+      }
+      #zhipin-auto-greeting-root .za-score-count {
+        padding: 0 6px;
+        border: 1px solid var(--za-border);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--za-muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 16px;
+      }
       #zhipin-auto-greeting-root .za-score-result {
         max-height: 180px;
         overflow-y: auto;
-        margin-top: 8px;
+        padding: 4px 8px;
+      }
+      #zhipin-auto-greeting-root .za-score-result .za-hint {
+        margin: 10px 2px;
       }
       #zhipin-auto-greeting-root .za-score-row {
         display: flex;
         align-items: center;
         gap: 6px;
-        padding: 4px 0;
-        border-bottom: 1px dashed var(--za-border);
+        padding: 5px 2px;
+        border-bottom: 1px solid #eef2f6;
         font-size: 12px;
+      }
+      #zhipin-auto-greeting-root .za-score-row:last-child {
+        border-bottom: 0;
       }
       #zhipin-auto-greeting-root .za-score-title {
         flex: 1 1 auto;
@@ -16212,6 +16258,14 @@
       #zhipin-auto-greeting-root .za-score-model {
         flex: 0 0 auto;
         color: var(--za-muted);
+        font-size: 11px;
+      }
+      #zhipin-auto-greeting-root .za-score-skip {
+        flex: 0 0 auto;
+        padding: 0 4px;
+        border-radius: 3px;
+        background: var(--za-danger-soft);
+        color: var(--za-danger);
         font-size: 11px;
       }
       /* 日志行样式：日志页预览沿用同一份行结构 */

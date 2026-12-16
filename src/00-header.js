@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         全平台自动投递助手（多平台版）
 // @namespace    public.job.helper.multiplatform
-// @version      0.4.0 (多平台版)
+// @version      0.4.1 (多平台版)
 // @description  多平台自动投递助手：支持BOSS直聘、智联招聘，关键词评分筛选、自动投递/沟通、数据导出。
 // @match        https://www.zhipin.com/
 // @match        https://www.zhipin.com/web/geek/jobs*

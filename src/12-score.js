@@ -270,6 +270,9 @@
     renderResultList() {
       if (!runtime.ui || !runtime.ui.scoreResultList) return;
       const list = this.lastResults.slice(-10).reverse();
+      if (runtime.ui.scoreResultCount) {
+        runtime.ui.scoreResultCount.textContent = String(list.length);
+      }
       if (!list.length) {
         runtime.ui.scoreResultList.innerHTML = '<p class="za-hint">暂无评分结果：启动自动沟通后按列表岗位实时评分。</p>';
         return;

@@ -320,7 +320,12 @@
                     <label>高分阈值<input data-field="scoreGoodThreshold" type="number" min="0" step="1"></label>
                     <label>中分阈值<input data-field="scoreMidThreshold" type="number" min="0" step="1"></label>
                   </div>
-                  <div class="za-score-result" data-role="scoreResultList"></div>
+                  <div class="za-score-panel">
+                    <div class="za-score-panel-head">
+                      <h4>最近评分 <span class="za-score-count" data-role="scoreResultCount">0</span></h4>
+                    </div>
+                    <div class="za-score-result" data-role="scoreResultList"></div>
+                  </div>
                   <p class="za-hint">不达标或命中负面词会自动跳过，每条原因见日志页「岗位跳过」；详细计分规则见 GitHub README。</p>
                 </section>
 
@@ -557,6 +562,7 @@
         greetedRows: [],
         rowHeight: 48,
         scoreResultList: root.querySelector('[data-role="scoreResultList"]'),
+        scoreResultCount: root.querySelector('[data-role="scoreResultCount"]'),
         logToggle: root.querySelector('[data-role="logToggle"]'),
         recordSearch: root.querySelector('[data-role="recordSearch"]'),
         recordStatus: root.querySelector('[data-role="recordStatus"]'),
